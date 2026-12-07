@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    runs-on: play-2vcpu
     timeout-minutes: 15
     permissions:
       contents: read
@@ -94,7 +94,7 @@ jobs:
   strictness:
     # A fork's pull request gets no id-token, so it cannot read Artifact Registry.
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: play-2vcpu
     timeout-minutes: 5
     permissions:
       contents: read
